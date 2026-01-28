@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scene Generator - Nano Banana</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>AI Scene Generator with Nano Banana</h1>
+        <p>Create cinematic scenes from character images and descriptions.</p>
+    </header>
+
+    <main>
+        <form id="scene-form">
+            <!-- Character Images Upload -->
+            <div class="form-group">
+                <label for="character-images">Upload Character Images (1 or more):</label>
+                <input type="file" id="character-images" multiple accept="image/*" required>
+                <div id="character-previews" class="previews"></div>
+            </div>
+
+            <!-- Scene Description -->
+            <div class="form-group">
+                <label for="scene-description">Scene Description:</label>
+                <textarea id="scene-description" placeholder="Describe the scene briefly (e.g., 'Two characters fighting in a forest at sunset')." required></textarea>
+            </div>
+
+            <!-- Location Reference (Optional) -->
+            <div class="form-group">
+                <label for="location-ref">Location Reference Image (Optional):</label>
+                <input type="file" id="location-ref" accept="image/*">
+                <div id="location-preview" class="previews"></div>
+            </div>
+
+            <!-- Style Reference (Optional) -->
+            <div class="form-group">
+                <label for="style-ref">Style Reference Image (Optional):</label>
+                <input type="file" id="style-ref" accept="image/*">
+                <div id="style-preview" class="previews"></div>
+            </div>
+
+            <!-- Camera Angle -->
+            <div class="form-group">
+                <label for="camera-angle">Camera Angle:</label>
+                <select id="camera-angle" required>
+                    <option value="">Select...</option>
+                    <option value="Overhead">Overhead</option>
+                    <option value="High angle">High Angle</option>
+                    <option value="Eye level">Eye Level</option>
+                    <option value="Low angle">Low Angle</option>
+                    <option value="Dutch tilt">Dutch Tilt</option>
+                    <option value="Close-up">Close-Up</option>
+                    <option value="Medium shot">Medium Shot</option>
+                    <option value="Wide shot">Wide Shot</option>
+                </select>
+            </div>
+
+            <!-- Lighting Style -->
+            <div class="form-group">
+                <label for="lighting">Lighting Style:</label>
+                <select id="lighting" required>
+                    <option value="">Select...</option>
+                    <option value="Natural daylight">Natural Daylight</option>
+                    <option value="Golden hour">Golden Hour</option>
+                    <option value="Neon night">Neon Night</option>
+                    <option value="Moody low-key">Moody Low-Key</option>
+                    <option value="High-key bright">High-Key Bright</option>
+                    <option value="Backlit">Backlit</option>
+                    <option value="Candlelit">Candlelit</option>
+                </select>
+            </div>
+
+            <!-- Lens/Perspective -->
+            <div class="form-group">
+                <label for="lens">Lens/Perspective:</label>
+                <select id="lens" required>
+                    <option value="">Select...</option>
+                    <option value="35mm">35mm</option>
+                    <option value="50mm">50mm</option>
+                    <option value="85mm">85mm</option>
+                    <option value="Wide-angle">Wide-Angle</option>
+                    <option value="Telephoto">Telephoto</option>
+                    <option value="Shallow depth of field">Shallow Depth of Field</option>
+                    <option value="Deep focus">Deep Focus</option>
+                </select>
+            </div>
+
+            <!-- Number of Images -->
+            <div class="form-group">
+                <label for="num-images">Number of Images to Generate:</label>
+                <input type="number" id="num-images" min="1" max="10" value="1" required>
+            </div>
+
+            <!-- Combined Prompt -->
+            <div class="form-group">
+                <label for="combined-prompt">Combined Prompt (Auto-Generated, Editable):</label>
+                <textarea id="combined-prompt" readonly></textarea>
+                <button type="button" id="combine-btn">Combine Prompt</button>
+            </div>
+
+            <!-- Generate Button -->
+            <button type="submit" id="generate-btn">Generate Scene</button>
+        </form>
+
+        <!-- Output Section -->
+        <div id="output" class="hidden">
+            <h2>Generated Scenes</h2>
+            <div id="images-container"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
